@@ -113,7 +113,6 @@ export function RelaxHome({
       if ("say" in step) {
         try {
           const url = await synthesize(step.say, {
-            apiKey: config.apiKey,
             voiceId: config.voiceId,
             model: config.model,
           });
@@ -316,8 +315,8 @@ function TalkPanel({ config, lang }: { config: Config; lang: Lang }) {
       setState("error");
       setMsg(
         lang === "en"
-          ? "Add your Talk-mode agent ID in setup (⚙︎ → reset) to enable free conversation."
-          : "சுதந்திரமா பேச — agent ID-ஐ setup-ல சேர்க்கணும்."
+          ? "Free conversation isn't set up on this deployment yet."
+          : "சுதந்திரமா பேச இந்த app-ல இன்னும் set up ஆகல."
       );
       return;
     }
